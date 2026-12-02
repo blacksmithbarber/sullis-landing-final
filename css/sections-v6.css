@@ -1,0 +1,71 @@
+/* =========================================================
+   v6 — "How Sullis thinks" distilled, readable nav
+   ========================================================= */
+
+/* ---------- steps (left): no boxes, brightness carries the state ---------- */
+@media (min-width: 901px) { .loop { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); } }
+.tab {
+  padding: 4px 0 0 24px; gap: 12px; border: 0; border-radius: 0; background: none; box-shadow: none;
+  transform: none; opacity: .34; position: relative;
+}
+.tab::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 6px; width: 1px; background: rgba(252,250,253,.14); }
+.tab.is-active { background: none; border: 0; box-shadow: none; opacity: 1; }
+
+.tab:hover { opacity: .7; }
+.tab.is-active:hover { opacity: 1; }
+
+/* ---------- stage (right): the window stands on the section itself ---------- */
+.stage { overflow: visible; border-radius: 0; }
+
+/* rows instead of cards */
+.signal {
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+  padding: 16px 0; border-top: 1px solid rgba(252,250,253,.08);
+}
+.signal { padding-left: 2px; padding-right: 0; }
+
+@media (max-width: 900px) {
+  .tab { padding-left: 18px; opacity: 1; }
+  .tab::before { background: var(--ember); }
+  
+  
+}
+
+/* ---------- nav: a light frosted band + a soft shadow on the logo ---------- */
+.nav::before {
+  display: block; left: -40px; right: -40px; top: -28px; height: 116px;
+  background: linear-gradient(180deg, rgba(13,15,29,.5) 0%, rgba(13,15,29,.28) 55%, rgba(13,15,29,0) 100%);
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+}
+.nav.on-light::before { background: linear-gradient(180deg, rgba(239,238,243,.55) 0%, rgba(239,238,243,.3) 55%, rgba(239,238,243,0) 100%); }
+
+.brand { position: fixed; z-index: 51; top: 28px; left: 40px; height: 48px; display: flex; align-items: center; }
+.brand img { width: 118px; height: auto; transition: opacity .35s var(--ease), filter .35s var(--ease); }
+.brand .brand__ink { position: absolute; left: 0; top: 50%; width: 116.9px; transform: translateY(-50%); opacity: 0; }
+.brand.on-light .brand__white { opacity: 0; }
+.brand.on-light .brand__ink { opacity: 1; }
+.brand.is-scrolled .brand__white { filter: drop-shadow(0 1px 6px rgba(13,15,29,.45)); }
+.brand.is-scrolled .brand__ink { filter: drop-shadow(0 1px 6px rgba(239,238,243,.7)); }
+@media (max-width: 900px) {
+  .nav::before { left: -16px; right: -16px; top: -14px; height: 96px; }
+  .brand { top: 14px; left: 16px; height: 44px; }
+  .brand img { width: 96px; }
+  .brand .brand__ink { width: 95.1px; }
+}
+
+/* ---------- steps stick on the same top line as the window ---------- */
+@media (min-width: 901px) {
+  /* each tab is as tall as the stage, so text and window stick and release together */
+  .loop__step, .loop__step:first-child, .loop__step:last-child { display: block; min-height: calc(min(640px, 100vh - 150px) + 18vh); padding: 0; }
+  .loop__step:last-child { min-height: min(640px, calc(100vh - 150px)); }
+  .tab { position: sticky; top: 112px; min-height: min(640px, calc(100vh - 150px)); justify-content: flex-start; }
+  .stage__panel { align-items: flex-start; }
+}
+
+/* ---------- nav v3: no blur band; the logo inverts against whatever is under it ---------- */
+.nav::before, .nav.is-scrolled::before, .nav.on-light::before { content: none; display: none; }
+.brand { mix-blend-mode: difference; }
+.brand .brand__white, .brand.on-light .brand__white { opacity: 1; filter: none; }
+.brand .brand__ink, .brand.on-light .brand__ink { display: none; }
+.brand.is-scrolled .brand__white { filter: none; }

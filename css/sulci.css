@@ -1,0 +1,20 @@
+/* =========================================================
+   The site background: ONE fixed <sullis-pattern preset="sulci" page> canvas behind every page.
+   It paints each plain section's own colour (Ink / Paper) with the slow "sulci" halftone on top,
+   so those sections turn transparent above it (js/pattern.js adds .is-sulci-through + html.has-sulci).
+   Sections with a scene of their own (hero, #maze, #route, gradients) keep their background and cover it.
+   ========================================================= */
+.site-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+html.has-sulci { background: #0d0f1d; }
+html.has-sulci body { background: transparent; }
+html.has-sulci .is-sulci-through { background-color: transparent !important; }
+
+/* no WebGL: one exported frame (white dots on transparent), blended so it reads Snow on Ink and Ink on Paper */
+.site-bg.is-fallback { position: fixed; z-index: 60; opacity: .07; mix-blend-mode: difference;
+  background: url("../assets/img/sulci-frame.png") 0 0 / 1440px auto repeat; }
+@media (prefers-reduced-motion: reduce) { .site-bg { transition: none; } }
+
+/* Home hero: only the hero shape (its own <sullis-pattern preset="hero">) covers the background; the old static
+   dot grid is gone and the section lets the sulci through (the soft shade lights stay for depth) */
+html.has-sulci .hero--mono { background: transparent; }
+html.has-sulci .hero__grid { display: none; }

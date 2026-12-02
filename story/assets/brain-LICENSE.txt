@@ -1,0 +1,12 @@
+Brain mesh
+Source: https://www.innerscene.com/tools/library/3d-parts/brain-10d8f88f
+Original source: brain.glb by Innerscene Corp, adapted from MakeHuman CC0 assets.
+License: CC0 1.0 Universal (public domain dedication).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Sullis adaptation: removed embedded textures, normalized coordinates, refined
+cerebral proportions and the lateral fissure, tucked and compacted the cerebellum,
+tapered the brainstem, recomputed normals, repacked geometry,
+sampled a node-and-edge network, applied regional brand colors,
+and generated a transparent network fallback rendering.
+The geometry and fallback remain CC0. Region activation is a brand metaphor.

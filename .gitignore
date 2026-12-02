@@ -1,0 +1,14 @@
+# review captures and reference footage stay local (large)
+screenshots/
+reference/*.mp4
+*.mp4
+*.mov
+
+# local tooling / editor / OS
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+__pycache__/
+*.log

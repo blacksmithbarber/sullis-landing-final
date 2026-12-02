@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pattern lab · Sullis (dev)</title>
+  <link rel="icon" href="../assets/svg/logo-mark.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #0d0f1d; --snow: #fcfafd; --paper: #efeef3; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font: 13px/1.4 Inter, system-ui, sans-serif; }
+    body { background: var(--ink); color: var(--snow); overflow: hidden; transition: background .3s; }
+    body.on-snow { background: var(--paper); color: var(--ink); }
+    sullis-pattern { position: fixed; inset: 0; display: block; }
+    .panel { position: fixed; top: 16px; right: 16px; width: 300px; max-height: calc(100vh - 32px); overflow: auto; z-index: 2;
+      padding: 16px; border-radius: 16px; background: rgba(13,15,29,.86); color: var(--snow); box-shadow: 0 0 0 1px rgba(252,250,253,.12), 0 20px 40px -20px rgba(0,0,0,.6);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .panel h1 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+    .panel p { margin: 0 0 12px; color: rgba(252,250,253,.6); }
+    .row { display: grid; grid-template-columns: 82px 1fr 44px; gap: 8px; align-items: center; margin: 6px 0; }
+    .row label { color: rgba(252,250,253,.7); }
+    .row[hidden] { display: none; }
+    .row output { text-align: right; font-variant-numeric: tabular-nums; color: rgba(252,250,253,.85); }
+    input[type=range] { width: 100%; accent-color: #a193ff; }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    button, select { font: inherit; color: var(--snow); background: rgba(252,250,253,.08); border: 1px solid rgba(252,250,253,.16); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+    button.is-on { background: var(--snow); color: var(--ink); }
+    .check { display: flex; gap: 8px; align-items: center; margin: 6px 0; color: rgba(252,250,253,.75); }
+    pre { white-space: pre-wrap; word-break: break-all; font: 11px/1.45 ui-monospace, Menlo, Consolas, monospace; background: rgba(252,250,253,.06); padding: 10px; border-radius: 10px; margin: 10px 0 0; }
+    .fps { position: fixed; left: 16px; bottom: 16px; z-index: 2; font: 11px ui-monospace, Menlo, Consolas, monospace; opacity: .6; }
+  </style>
+</head>
+<body>
+  <sullis-pattern id="lab" preset="brain" color="snow"></sullis-pattern>
+  <aside class="panel" aria-label="Pattern controls">
+    <h1>Pattern lab</h1>
+    <p>Dev only. Tune the living pattern, then copy the attributes.</p>
+    <div class="btns" data-presets></div>
+    <div class="btns">
+      <button type="button" data-bg="ink" class="is-on">Ink</button>
+      <button type="button" data-bg="snow">Snow</button>
+      <select data-color aria-label="Dot colour"><option>snow</option><option>ink</option><option>ember</option><option>violet</option><option>signal</option></select>
+    </div>
+    <div data-sliders></div>
+    <label class="check"><input type="checkbox" data-flag="interactive"> interactive (pointer distortion)</label>
+    <label class="check"><input type="checkbox" data-flag="static"> static (one frame)</label>
+    <label class="check"><input type="checkbox" data-shape> blob shape + quiet outside</label>
+    <div class="btns"><button type="button" data-copy>Copy attributes</button></div>
+    <pre data-out></pre>
+  </aside>
+  <p class="fps" data-fps></p>
+  <script src="../js/pattern.js?v=13"></script>
+  <script>
+    const el = document.getElementById('lab');
+    const SL = [['cell', 6, 32, 1], ['min', 0, .3, .01], ['max', .2, .8, .01], ['merge', 0, 1, .01], ['speed', 0, .3, .005], ['scale', .3, 3, .05],
+      ['threshold', 0, 1, .01], ['highlight', 0, 1, .01], ['opacity', 0, 1, .01], ['seed', 0, 20, .1],
+      // sulci only: fold size (px), warp amount (px), ridge sharpness, breathing strength
+      ['blob', 120, 900, 10], ['warp', 0, 320, 5], ['sharp', .5, 4, .05], ['breath', 0, 1, .05]];
+    const SHOW = { sulci: ['cell', 'opacity', 'blob', 'warp', 'sharp', 'speed', 'breath', 'min', 'max', 'seed'] };
+    const LABEL = { cell: 'pitch', blob: 'fold scale', warp: 'warp', sharp: 'ridge', breath: 'breathing' };
+    const box = document.querySelector('[data-sliders]'), out = document.querySelector('[data-out]');
+    const inputs = {};
+    SL.forEach(([k, a, b, st]) => {
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = `<label for="s-${k}">${LABEL[k] && SHOW.sulci.includes(k) ? LABEL[k] : k}</label><input id="s-${k}" type="range" min="${a}" max="${b}" step="${st}"><output></output>`;
+      box.appendChild(row);
+      const inp = row.querySelector('input'), o = row.querySelector('output');
+      inp.addEventListener('input', () => { el.setAttribute(k, inp.value); o.textContent = (+inp.value).toFixed(st < 1 ? 2 : 0); show(); });
+      inputs[k] = [inp, o, st, row];
+    });
+    // only the sliders that matter for the current preset
+    function rows() { const pre = el.getAttribute('preset'), only = SHOW[pre]; SL.forEach(([k]) => { inputs[k][3].hidden = only ? !only.includes(k) : ['blob', 'warp', 'sharp', 'breath'].includes(k); }); }
+    function sync() { rows(); SL.forEach(([k]) => { const [inp, o, st] = inputs[k]; const v = el.o ? el.o[k] : 0; inp.value = v; o.textContent = (+v).toFixed(st < 1 ? 2 : 0); }); show(); }
+    function attrs() { return [...el.attributes].filter(a => a.name !== 'id').map(a => a.value === '' ? a.name : `${a.name}="${a.value}"`).join(' '); }
+    function show() { out.textContent = `<sullis-pattern ${attrs()}></sullis-pattern>`; }
+    const pres = document.querySelector('[data-presets]');
+    Object.keys(SullisPattern.presets).forEach(name => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.dataset.p = name; if (name === 'brain') b.classList.add('is-on');
+      b.addEventListener('click', () => {
+        SL.forEach(([k]) => el.removeAttribute(k)); el.setAttribute('preset', name);
+        if (name === 'sulci') el.setAttribute('opacity', '1');            // compare with the reference at 100%; the site uses 6–10%
+        pres.querySelectorAll('button').forEach(x => x.classList.toggle('is-on', x === b)); requestAnimationFrame(sync);
+      });
+      pres.appendChild(b);
+    });
+    document.querySelectorAll('[data-bg]').forEach(b => b.addEventListener('click', () => {
+      const snow = b.dataset.bg === 'snow'; document.body.classList.toggle('on-snow', snow);
+      document.querySelectorAll('[data-bg]').forEach(x => x.classList.toggle('is-on', x === b));
+      const c = document.querySelector('[data-color]'); if ((snow && c.value === 'snow') || (!snow && c.value === 'ink')) { c.value = snow ? 'ink' : 'snow'; el.setAttribute('color', c.value); }
+      show();
+    }));
+    document.querySelector('[data-color]').addEventListener('change', e => { el.setAttribute('color', e.target.value); show(); });
+    document.querySelectorAll('[data-flag]').forEach(c => c.addEventListener('change', () => { c.checked ? el.setAttribute(c.dataset.flag, '') : el.removeAttribute(c.dataset.flag); show(); }));
+    document.querySelector('[data-shape]').addEventListener('change', e => {
+      if (e.target.checked) { el.setAttribute('shape', 'blob'); el.setAttribute('shape-box', '.42,.5,.3,.42'); el.setAttribute('outer', 'quiet'); }
+      else ['shape', 'shape-box', 'outer'].forEach(a => el.removeAttribute(a));
+      show();
+    });
+    document.querySelector('[data-copy]').addEventListener('click', async e => { try { await navigator.clipboard.writeText(out.textContent); e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy attributes'; }, 1200); } catch { } });
+    const want = new URLSearchParams(location.search).get('preset');      // ?preset=sulci
+    if (want && SullisPattern.presets[want]) pres.querySelector(`[data-p="${want}"]`).click();
+    requestAnimationFrame(() => requestAnimationFrame(sync));
+    // frame rate readout
+    let n = 0, t0 = performance.now(); const fps = document.querySelector('[data-fps]');
+    (function f(now) { n++; if (now - t0 > 1000) { fps.textContent = `${n} fps · ${innerWidth}×${innerHeight}`; n = 0; t0 = now; } requestAnimationFrame(f); })(t0);
+  </script>
+</body>
+</html>

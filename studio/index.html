@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sullis Studio — from pipeline to portfolio</title>
+  <meta name="description" content="Sullis Studio for venture studios, corporate venturing and accelerators: every venture on one evidence method, decisions by named people. Book a call.">
+  <meta name="theme-color" content="#0d0f1d">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=21">
+  <link rel="stylesheet" href="../css/sulci.css?v=2">
+  <link rel="stylesheet" href="../css/sections.css?v=20">
+  <link rel="stylesheet" href="../css/hero-nav.css?v=22">
+  <link rel="stylesheet" href="../css/sections-v6.css?v=21">
+  <link rel="stylesheet" href="../css/pricing.css?v=14">
+  <link rel="stylesheet" href="../css/page.css?v=14">
+</head>
+<body class="pg" data-accent="violet">
+<sullis-pattern class="site-bg" preset="sulci" page aria-hidden="true"></sullis-pattern>
+<!-- Content lives in ../js/data/studio-page.js; sections are rendered by ../js/studio-page.js. -->
+
+<!-- shared icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 40 40"><path d="M14 19H25M20 24L25 19L20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-long" viewBox="0 0 16 16"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ============ NAV (Sybiosme-style action buttons) ============ -->
+<!-- logo: official White on dark sections, Ink on light ones -->
+<a class="brand" id="brand" href="/" aria-label="Sullis home"><img class="brand__white" src="../assets/svg/logo-white.svg" width="118" height="51" alt="Sullis"><img class="brand__ink" src="../assets/svg/logo-ink.svg" alt="" aria-hidden="true"></a>
+<header class="nav" id="nav">
+  <span class="nav__spacer"></span>
+  <nav class="nav-switch" aria-label="Products" data-nav-switch>
+    <a class="nav-switch__item nav-switch__item--venture" href="/venture/"><span class="nav-switch__dot" aria-hidden="true"></span>Venture</a>
+    <a class="nav-switch__item nav-switch__item--studio" href="/studio/" aria-current="page"><span class="nav-switch__dot" aria-hidden="true"></span>Studio</a>
+  </nav>
+  <div class="hdr" data-hdr>
+    <button class="hdr-btn hdr-btn--contact hdr-btn--violet" type="button" data-chat-action="book" aria-label="Book a call" data-tip="Book a call">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-7.2L7.4 20v-3H5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z" fill="currentColor"/><circle cx="8.5" cy="11.3" r="1.2"/><circle cx="12" cy="11.3" r="1.2"/><circle cx="15.5" cy="11.3" r="1.2"/></svg>
+    </button>
+    <a class="hdr-btn" href="https://sullis.ai/auth/signin?platform=studio&amp;redirect=%2Fstudio" aria-label="Log in" data-tip="Log in">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4.5 20.5c.6-4 3.7-6.5 7.5-6.5s6.9 2.5 7.5 6.5" fill="currentColor"/></svg>
+    </a>
+    <div class="hdr-pop-wrap">
+      <button class="hdr-btn" type="button" data-pop="menu" aria-expanded="false" aria-controls="pop-menu" aria-label="Open navigation" data-tip="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.1" fill="currentColor"/><circle cx="16" cy="8" r="2.1" fill="currentColor"/><circle cx="8" cy="16" r="2.1" fill="currentColor"/><circle cx="16" cy="16" r="2.1" fill="currentColor"/></svg>
+      </button>
+      <nav class="hdr-pop hdr-pop--menu" id="pop-menu" data-pop-panel="menu" aria-label="Menu">
+        <div class="hdr-pop__head"><span>Menu</span><button type="button" class="hdr-pop__x" data-pop-close aria-label="Close menu">×</button></div>
+        <div class="hdr-pop__switch" aria-label="Products">
+          <a href="/venture/" ><strong>Sullis Venture</strong><em>For founders</em></a>
+          <a href="/studio/" aria-current="page"><strong>Sullis Studio</strong><em>For portfolios</em></a>
+        </div>
+        <a class="hdr-pop__link" href="#board-hero"><b>01</b>Portfolio board</a>
+        <a class="hdr-pop__link" href="#who"><b>02</b>Who it’s for</a>
+        <a class="hdr-pop__link" href="#replaces"><b>03</b>What it replaces</a>
+        <a class="hdr-pop__link" href="#pipeline"><b>04</b>Your pipeline</a>
+        <a class="hdr-pop__link" href="#gate"><b>05</b>The gate pack</a>
+        <a class="hdr-pop__link" href="#journeys"><b>06</b>Two journeys, one record</a>
+        <a class="hdr-pop__link" href="#agents"><b>07</b>Agents inside your rules</a>
+        <a class="hdr-pop__link" href="#method"><b>08</b>Your method</a>
+        <a class="hdr-pop__link" href="#proof"><b>09</b>Proof and security</a>
+        <a class="hdr-pop__link" href="#book"><b>10</b>Pricing and booking</a>
+        <div class="hdr-pop__more"><a href="/">Home</a><a href="/#pricing">Pricing</a><a href="https://sullis.ai/about">Company</a></div>
+        <p class="hdr-pop__mail">Questions? <a href="mailto:support@sullis.ai">support@sullis.ai</a></p>
+      </nav>
+    </div>
+  </div>
+</header>
+<div class="scrim" data-scrim aria-hidden="true"></div>
+
+<main id="top" data-page="studio"></main>
+
+<!-- ============ S13 FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__row">
+    <div class="footer__brand">
+      <p class="h-display">Sullis is <span class="mute">your business’s brain.</span></p>
+      <form class="newsletter" onsubmit="event.preventDefault(); this.classList.add('is-done'); this.querySelector('button').textContent='Subscribed';">
+        <label class="sr-only" for="nl">Email</label>
+        <input id="nl" type="email" placeholder="Method updates, monthly" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <nav class="footer__cols" aria-label="Footer">
+      <div><p>Product</p><a href="/#products">Sullis Venture</a><a href="/#products">Sullis Studio</a><a href="/#pricing">Pricing</a><a href="#">Log in</a></div>
+      <div><p>Method</p><a href="/#route">The full method</a><a href="/#route">Sample report</a><a href="/story/">The story</a></div>
+      <div><p>Company</p><a href="https://sullis.ai/about">About</a><a href="#">For investors</a><a href="#">Careers</a><a href="#">Contact</a></div>
+      <div><p>Trust</p><a href="/#rules">Data and privacy</a><a href="/#rules">Security</a><a href="#">Changelog</a><a href="#">Terms</a></div>
+    </nav>
+  </div>
+</footer>
+<div class="ember-bar"><!-- TODO(confirm): add the legal company name after "Sullis" --><span>© 2026 Sullis</span><span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Cookies</a></span></div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../js/data/pricing.js?v=14"></script>
+<script src="../js/data/studio-page.js?v=14"></script>
+<script src="../js/page-kit.js?v=14"></script>
+<script src="../js/halftone/engine.js?v=14"></script>
+<script src="../js/halftone/page-scenes.js?v=14"></script>
+<script src="../js/studio-page.js?v=14"></script>
+<script src="../js/pattern.js?v=13"></script>
+<script src="../js/main.js?v=24"></script>
+<script src="../js/snap.js?v=7"></script>
+<script>SullisHalftone.mount(document.querySelector('main'));</script>
+</body>
+</html>

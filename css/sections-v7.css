@@ -1,0 +1,105 @@
+/* =========================================================
+   v7 — Proof: testimonials
+   ========================================================= */
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.quote {
+  margin: 0; background: #fff; border-radius: 28px; padding: 30px 32px 28px;
+  display: flex; flex-direction: column; gap: 16px;
+  transition: transform .6s var(--ease), box-shadow .6s var(--ease), opacity 1s var(--ease);
+}
+.quote:hover { transform: translateY(-3px); box-shadow: 0 30px 60px -34px rgba(13,15,29,.28); }
+.quote__ctx { display: flex; align-items: center; gap: 8px; font-family: var(--f-label); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(13,15,29,.5); }
+.quote__ctx .dot { width: 7px; height: 7px; }
+.quote--venture .quote__ctx { color: var(--ember); }
+.quote--studio .quote__ctx { color: var(--violet); }
+.quote__sep { color: rgba(13,15,29,.3); }
+.quote--venture .quote__ctx, .quote--studio .quote__ctx { }
+.quote__ctx > :not(.dot):not(.quote__sep) { color: inherit; }
+.quote__head { font-size: clamp(24px, 2.1vw, 30px); line-height: 1.08; letter-spacing: -.03em; color: var(--ink); max-width: 22ch; text-wrap: balance; }
+.quote__pull { margin: 0; }
+.quote__pull p { font-size: 17px; line-height: 1.55; color: rgba(13,15,29,.72); max-width: 52ch; text-wrap: pretty; }
+.quote__full summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--ink); }
+.quote__full summary::-webkit-details-marker { display: none; }
+.quote__full summary::after { content: ""; width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .35s var(--ease); }
+.quote__full[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.quote__full summary:hover { color: var(--violet); }
+.quote--venture .quote__full summary:hover { color: var(--ember); }
+.quote__full p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: rgba(13,15,29,.62); max-width: 60ch; animation: swap .45s var(--ease); }
+.quote__who { display: flex; align-items: center; gap: 12px; margin-top: 4px; padding-top: 18px; border-top: 1px solid rgba(13,15,29,.08); }
+.quote__avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  font-family: var(--f-display); font-weight: 500; font-size: 15px; letter-spacing: -.01em; color: var(--snow); background: var(--ink); }
+.quote--venture .quote__avatar { background: var(--ember); }
+.quote--studio .quote__avatar { background: var(--violet); }
+.quote__who strong { display: block; font-weight: 600; font-size: 15px; color: var(--ink); }
+.quote__who em { display: block; font-style: normal; font-size: 13px; color: rgba(13,15,29,.58); margin-top: 2px; }
+
+@media (max-width: 900px) {
+  .quotes { grid-template-columns: minmax(0, 1fr); }
+  .quote { padding: 24px 22px 22px; border-radius: 24px; }
+  .quote__pull p { font-size: 16px; }
+}
+.quote__ctx { flex-wrap: wrap; row-gap: 4px; }
+.quote__ctx > span:not(.dot) { white-space: nowrap; }
+
+/* ---------- Proof: vertical scroll drives a horizontal track ---------- */
+.proof-h { position: relative; background: #efeef3; color: var(--ink); overflow: clip; }
+.proof-h__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; justify-content: center; gap: 36px; padding: 96px 0 48px; }
+.proof-h .dots-field { z-index: -1; }
+.proof-h__head { width: 100%; padding: 0 var(--pad-x); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.proof-h__head .head { padding-bottom: 0; }
+.proof-h__head .h2 { font-size: clamp(34px, 3.6vw, 56px); }
+.proof-h__count { flex: none; font-family: var(--f-label); font-size: 13px; letter-spacing: .12em; color: rgba(13,15,29,.45); padding-bottom: 8px; }
+.proof-h__count b { color: var(--ink); font-weight: 500; }
+.proof-h__viewport { width: 100%; }
+.proof-h__track {
+  --lead: calc(max(var(--pad-x), (100vw - 1360px) / 2) + var(--indent));
+  display: flex; align-items: stretch; gap: 16px; width: max-content;
+  padding: 0 var(--lead); will-change: transform;
+}
+.proof-h__track .quote { width: clamp(340px, 34vw, 500px); flex: none; transition: box-shadow .6s var(--ease); }
+.proof-h__track .quote:hover { transform: none; }
+.quote--cta { background: var(--ink); color: var(--snow); justify-content: space-between; }
+.quote--cta .quote__ctx { color: var(--ember); }
+.quote--cta .quote__head { color: var(--snow); }
+.quote__cta-text { font-size: 16px; line-height: 1.55; color: rgba(252,250,253,.7); max-width: 40ch; }
+.quote--cta .pill { align-self: flex-start; }
+.proof-h__rail { width: 100%; padding: 0 var(--pad-x); }
+.proof-h__bar { display: block; margin-left: var(--indent); height: 2px; max-width: 360px; background: rgba(13,15,29,.1); border-radius: 2px; overflow: hidden; }
+.proof-h__bar i { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(var(--hp, 0)); }
+
+/* phones: no pinning; a native swipe row with snap */
+@media (max-width: 900px) {
+  .proof-h__pin { position: relative; height: auto; padding: 96px 0 72px; gap: 28px; }
+  .proof-h__count, .proof-h__rail { display: none; }
+  .proof-h__viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .proof-h__viewport::-webkit-scrollbar { display: none; }
+  .proof-h__track { --lead: 16px; transform: none !important; }
+  .proof-h__track .quote { width: min(84vw, 360px); scroll-snap-align: start; scroll-margin-left: 16px; }
+}
+
+/* testimonials: own heights, one open at a time, smooth grid-rows accordion */
+.proof-h__track { align-items: flex-start; }
+.quote__toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--ink); border-radius: 6px; }
+.quote__toggle::after { content: ""; width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .32s cubic-bezier(.4,0,.2,1); }
+.quote__toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.quote__toggle:hover { color: var(--violet); }
+.quote--venture .quote__toggle:hover { color: var(--ember); }
+.quote__toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.quote__more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .32s cubic-bezier(.4,0,.2,1), opacity .32s cubic-bezier(.4,0,.2,1); }
+.quote__more > div { overflow: hidden; min-height: 0; }
+.quote__more p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: rgba(13,15,29,.62); max-width: 60ch; }
+.quote__full.is-open .quote__more { grid-template-rows: 1fr; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .quote__more, .quote__toggle::after { transition: none; } }
+
+/* pinned block always starts below the navbar; if it does not fit, it is not pinned */
+.proof-h { --nav-safe: 100px; }
+.proof-h__pin { top: var(--nav-safe); height: calc(100dvh - var(--nav-safe)); padding: 8px 0 28px; }
+.proof-h--fit .proof-h__head .h2 { font-size: clamp(28px, 2.8vw, 44px); }
+.proof-h--fit .proof-h__pin { gap: 24px; }
+.proof-h--static .proof-h__pin { position: relative; top: 0; height: auto; padding: 120px 0 72px; }
+.proof-h--static .proof-h__count, .proof-h--static .proof-h__rail { display: none; }
+.proof-h--static .proof-h__viewport { overflow-x: auto; scrollbar-width: thin; }
+.proof-h--static .proof-h__track { transform: none !important; }
+@media (max-width: 900px) { .proof-h__pin { top: 0; height: auto; } }

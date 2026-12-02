@@ -1,0 +1,123 @@
+/* =========================================================
+   v5 — Trap diagram, two-hemisphere maze
+   ========================================================= */
+
+.pill--outline-ember:hover { background: var(--ember); border-color: var(--ember); --pill-arrow: var(--ember); }
+
+/* ---------- S03 the trap: confidence vs evidence ---------- */
+.trap-chart { margin: 0; padding: 28px 28px 20px; border-radius: 32px; background: rgba(252,250,253,.025); box-shadow: inset 0 0 0 1px rgba(252,250,253,.06); }
+.trap-chart svg { width: 100%; height: auto; overflow: visible; }
+.tc-axes line { stroke: rgba(252,250,253,.14); stroke-width: 1; }
+.tc-axes text { fill: rgba(252,250,253,.42); font: 500 14px var(--f-ui); letter-spacing: .01em; }
+/* belief without proof: snow line, hollow praise markers */
+.tc-conf { fill: none; stroke: var(--snow); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+/* evidence: a row of dots, the site's dot language */
+.tc-evidence { fill: none; stroke: rgba(252,250,253,.78); stroke-width: 5.5; stroke-linecap: round; stroke-dasharray: 0 .012; opacity: 0; }
+.tc-area { opacity: 0; }
+.tc-end { opacity: 0; }
+.tc-end text { font: 500 13px var(--f-ui); }
+.tc-end-conf { fill: rgba(252,250,253,.7); }
+.tc-end-ev { fill: var(--snow); }
+.tc-end circle { fill: var(--snow); }
+.trap-chart.is-in .tc-end { transition: opacity .6s 3.2s; opacity: 1; }
+/* direct notes with hand-drawn arrows */
+.tc-note { opacity: 0; }
+.tc-note text { fill: rgba(252,250,253,.62); font: 400 14px var(--f-ui); }
+.tc-note .tc-note__t { fill: var(--snow); font: 600 16px var(--f-ui); }
+.tc-arrow, .tc-arrow-head { fill: none; stroke: rgba(252,250,253,.92); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.tc-arrow { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.tc-arrow-head { opacity: 0; }
+.trap-chart.is-in .tc-note--conf { transition: opacity .6s 1.2s; opacity: 1; }
+.trap-chart.is-in .tc-arrow--conf { transition: stroke-dashoffset .9s cubic-bezier(.45,0,.2,1) 1.4s; stroke-dashoffset: 0; }
+.trap-chart.is-in .tc-arrow-head--conf { transition: opacity .3s 2.2s; opacity: 1; }
+.trap-chart.is-in .tc-note--ev { transition: opacity .6s 3.3s; opacity: 1; }
+.trap-chart.is-in .tc-arrow--ev { transition: stroke-dashoffset .9s cubic-bezier(.45,0,.2,1) 3.5s; stroke-dashoffset: 0; }
+.trap-chart.is-in .tc-arrow-head--ev { transition: opacity .3s 4.3s; opacity: 1; }
+.tc-trap { fill: var(--ember); font: 600 22px var(--f-display); letter-spacing: -.01em; opacity: 0; }
+.tc-trap-sub { fill: rgba(252,250,253,.6); font: 500 15px var(--f-ui); opacity: 0; }
+.tc-reality { stroke: rgba(252,250,253,.28); stroke-width: 1; stroke-dasharray: 2 6; stroke-linecap: round; opacity: 0; }
+.tc-reality-label text { fill: rgba(252,250,253,.55); font: 500 15px var(--f-ui); }
+.tc-reality-label .tc-strong { fill: var(--snow); font-weight: 600; }
+.tc-reality-label { opacity: 0; }
+.tc-pt circle { fill: var(--ink); stroke: var(--snow); stroke-width: 2.5; }
+.tc-pt text { fill: rgba(252,250,253,.85); font: 500 14px var(--f-ui); }
+.tc-pt .tc-pill { fill: rgba(13,15,29,.88); stroke: rgba(252,250,253,.12); stroke-width: 1; }
+.tc-pt { opacity: 0; transform: translateY(8px); transform-box: fill-box; }
+.trap-chart.is-in .tc-conf { transition: stroke-dashoffset 3s cubic-bezier(.45,0,.2,1) .2s; stroke-dashoffset: 0; }
+.trap-chart.is-in .tc-evidence { transition: opacity .6s .3s; opacity: 1; }
+.trap-chart.is-in .tc-area { transition: opacity 1s 1.8s; opacity: 1; }
+.trap-chart.is-in .tc-trap, .trap-chart.is-in .tc-trap-sub { transition: opacity .8s 2s; opacity: 1; }
+.trap-chart.is-in .tc-pt { opacity: 1; transform: none; transition: opacity .5s calc(.7s + var(--i) * .5s), transform .6s var(--ease) calc(.7s + var(--i) * .5s); }
+.trap-chart.is-in .tc-reality, .trap-chart.is-in .tc-reality-label { opacity: 1; transition: opacity .6s 2.9s; }
+
+
+/* ---------- S03b two hemispheres: maze ---------- */
+.maze-sec { background: radial-gradient(60% 60% at 50% 55%, #141833 0%, var(--ink) 70%); }
+.maze { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 720px) minmax(0, 1fr); align-items: end; gap: 24px; margin-top: 24px; }
+.maze__stage { position: relative; aspect-ratio: 1 / .96; }
+.maze__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.maze__side { display: flex; flex-direction: column; gap: 10px; padding-bottom: 24px; transition: opacity .5s var(--ease); }
+.maze__side--v .label { color: var(--ember); letter-spacing: .14em; }
+.maze__side--s { text-align: right; align-items: flex-end; }
+.maze__side--s .label { color: var(--signal); letter-spacing: .14em; }
+.maze__side h3 { font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -.03em; color: var(--snow-85); }
+.maze__metric { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; }
+.maze__metric b { font-family: var(--f-display); font-weight: 500; font-size: clamp(56px, 5vw, 84px); line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.maze__side--v .maze__metric b { color: var(--ember); }
+.maze__side--s .maze__metric b { color: var(--signal); }
+.maze__metric em { font-style: normal; font-size: 18px; color: var(--snow-65); }
+.maze__note { max-width: 300px; font-size: 15px; line-height: 1.5; color: var(--snow-65); min-height: 4.5em; }
+.maze__foot { margin-top: 20px; text-align: center; }
+
+@media (max-width: 1080px) {
+  .maze { grid-template-columns: 1fr 1fr; }
+  .maze__stage { grid-column: 1 / -1; grid-row: 1; max-width: 640px; width: 100%; justify-self: center; }
+}
+@media (max-width: 900px) {
+  .trap-chart { padding: 16px 8px 12px; margin: 0 -8px; border-radius: 24px; overflow-x: auto; }
+  .trap-chart svg { min-width: 640px; }
+  .maze { gap: 28px 16px; }
+  .maze__side h3 { font-size: 20px; }
+  .maze__metric b { font-size: 48px; }
+  .maze__note { font-size: 13px; }
+}
+@media (max-width: 420px) {
+  .maze { grid-template-columns: 1fr; }
+  .maze__side--s { text-align: left; align-items: flex-start; }
+}
+@media (min-width: 1081px) {
+  .maze-sec { padding-top: 110px; padding-bottom: 90px; }
+  .maze { grid-template-columns: minmax(0, 1fr) min(600px, 46vw, calc(100svh - 120px)) minmax(0, 1fr); margin-top: 0; }
+  .maze-sec .head-row { padding-bottom: 0; }
+}
+
+/* ---------- maze v2: toggle under the intro, 3D dot maze, HTML labels ---------- */
+.maze-seg { align-self: flex-start; margin-top: 8px; /* 20px .head gap + 8 = 28px below the paragraph */
+  background: rgba(252,250,253,.06); box-shadow: inset 0 0 0 1px rgba(252,250,253,.12);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.maze-seg button { color: rgba(252,250,253,.7); }
+.maze-seg button[aria-pressed="true"] { color: var(--ink); }
+.maze-seg .seg__thumb, .maze-seg[data-state="without"] .seg__thumb { background: var(--snow); }
+.maze__stage canvas { transition: opacity .3s var(--ease); touch-action: pan-y; }
+.maze__labels { position: absolute; inset: 0; pointer-events: none; transition: opacity .3s var(--ease); }
+.maze-tag {
+  position: absolute; left: 0; top: 0; white-space: nowrap;
+  padding: 4px 9px; border-radius: 999px; background: rgba(13,15,29,.75);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font: 500 10.5px/1.2 var(--f-label); letter-spacing: .12em; text-transform: uppercase;
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.maze-tag.is-on { opacity: 1; }
+.maze-tag--v { color: var(--ember); }
+.maze-tag--s { color: var(--signal); }
+.maze-tag--mute { color: rgba(252,250,253,.72); }
+.maze-tag--dim { color: rgba(252,250,253,.5); }
+.maze-tag--gate { color: rgba(252,250,253,.88); }
+.maze__side.is-hot { opacity: 1; }
+.maze__side.is-dim { opacity: .45; }
+@media (max-width: 600px) {
+  .maze-seg { align-self: stretch; display: flex; }
+  .maze-seg button { flex: 1; }
+  .maze-tag { font-size: 9px; padding: 3px 7px; letter-spacing: .08em; }
+}
+@media (prefers-reduced-motion: reduce) { .maze-tag, .maze__side { transition: none; } }

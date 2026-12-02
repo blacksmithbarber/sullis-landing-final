@@ -1,0 +1,530 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sullis — Turn ideas into evidence before you build</title>
+  <meta name="description" content="Sullis reads the signals, weighs the evidence and tells you what to do next. Sullis Venture for founders, Sullis Studio for portfolios.">
+  <meta name="theme-color" content="#0d0f1d">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=21">
+  <link rel="stylesheet" href="css/sulci.css?v=2">
+  <link rel="stylesheet" href="css/sections.css?v=22">
+  <link rel="stylesheet" href="css/hero-nav.css?v=22">
+  <link rel="stylesheet" href="css/sections-v4.css?v=12">
+  <link rel="stylesheet" href="css/sections-v5.css?v=18">
+  <link rel="stylesheet" href="css/sections-v6.css?v=21">
+  <link rel="stylesheet" href="css/sections-v7.css?v=13">
+  <link rel="stylesheet" href="css/pricing.css?v=12">
+  <link rel="stylesheet" href="css/route.css?v=10">
+  <link rel="stylesheet" href="css/home-v8.css?v=9">
+</head>
+<body>
+<sullis-pattern class="site-bg" preset="sulci" page aria-hidden="true"></sullis-pattern>
+
+<!-- shared icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 40 40"><path d="M14 19H25M20 24L25 19L20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-long" viewBox="0 0 16 16"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ============ NAV (Sybiosme-style action buttons) ============ -->
+<!-- logo: official White on dark sections, Ink on light ones -->
+<a class="brand" id="brand" href="#top" aria-label="Sullis home"><img class="brand__white" src="assets/svg/logo-white.svg" width="118" height="51" alt="Sullis"><img class="brand__ink" src="assets/svg/logo-ink.svg" alt="" aria-hidden="true"></a>
+<header class="nav" id="nav">
+  <span class="nav__spacer"></span>
+  <nav class="nav-switch" aria-label="Products" data-nav-switch>
+    <a class="nav-switch__item nav-switch__item--venture" href="/venture/"><span class="nav-switch__dot" aria-hidden="true"></span>Venture</a>
+    <a class="nav-switch__item nav-switch__item--studio" href="/studio/"><span class="nav-switch__dot" aria-hidden="true"></span>Studio</a>
+  </nav>
+  <div class="hdr" data-hdr>
+    <button class="hdr-btn hdr-btn--contact" type="button" data-open-contact aria-haspopup="dialog" aria-label="Contact: book a demo" data-tip="Book a demo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-7.2L7.4 20v-3H5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z" fill="currentColor"/><circle cx="8.5" cy="11.3" r="1.2" fill="var(--ember)"/><circle cx="12" cy="11.3" r="1.2" fill="var(--ember)"/><circle cx="15.5" cy="11.3" r="1.2" fill="var(--ember)"/></svg>
+    </button>
+    <div class="hdr-pop-wrap">
+      <button class="hdr-btn" type="button" data-pop="account" aria-expanded="false" aria-controls="pop-account" aria-label="Account: log in" data-tip="Log in">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4.5 20.5c.6-4 3.7-6.5 7.5-6.5s6.9 2.5 7.5 6.5" fill="currentColor"/></svg>
+      </button>
+      <div class="hdr-pop" id="pop-account" data-pop-panel="account" role="menu" aria-label="Log in">
+        <div class="hdr-pop__head"><span>Log in</span><button type="button" class="hdr-pop__x" data-pop-close aria-label="Close">×</button></div>
+        <a class="hdr-pop__item" role="menuitem" href="https://sullis.ai/auth/signin?platform=venture&amp;redirect=%2Fhome"><span class="dot"></span><span><strong>Sullis Venture</strong><em>For founders</em></span><svg><use href="#i-arrow-long"/></svg></a>
+        <a class="hdr-pop__item" role="menuitem" href="https://sullis.ai/auth/signin?platform=studio&amp;redirect=%2Fstudio"><span class="dot dot--violet"></span><span><strong>Sullis Studio</strong><em>For portfolios</em></span><svg><use href="#i-arrow-long"/></svg></a>
+      </div>
+    </div>
+    <div class="hdr-pop-wrap">
+      <button class="hdr-btn" type="button" data-pop="menu" aria-expanded="false" aria-controls="pop-menu" aria-label="Open navigation" data-tip="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.1" fill="currentColor"/><circle cx="16" cy="8" r="2.1" fill="currentColor"/><circle cx="8" cy="16" r="2.1" fill="currentColor"/><circle cx="16" cy="16" r="2.1" fill="currentColor"/></svg>
+      </button>
+      <nav class="hdr-pop hdr-pop--menu" id="pop-menu" data-pop-panel="menu" aria-label="Sections">
+        <div class="hdr-pop__head"><span>Menu</span><button type="button" class="hdr-pop__x" data-pop-close aria-label="Close menu">×</button></div>
+        <a class="hdr-pop__link" href="#trap"><b>01</b>The trap</a>
+        <a class="hdr-pop__link" href="#maze"><b>02</b>Two hemispheres</a>
+        <a class="hdr-pop__link" href="#route"><b>03</b>The evidence ruler</a>
+        <a class="hdr-pop__link" href="#products"><b>04</b>Venture &amp; Studio</a>
+        <a class="hdr-pop__link" href="#proof"><b>05</b>Proof</a>
+        <a class="hdr-pop__link" href="#rules"><b>06</b>Rules you can check</a>
+        <a class="hdr-pop__link" href="/#pricing"><b>07</b>Pricing</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<div class="scrim" data-scrim aria-hidden="true"></div>
+
+<!-- ============ CONTACT MODAL (sullis.ai "Request a Studio demo") ============ -->
+<div class="modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden>
+  <div class="modal__card">
+    <button class="modal__x" type="button" data-close-contact aria-label="Close">×</button>
+    <aside class="modal__intro">
+      <div class="modal__marks" aria-hidden="true"><span></span><span></span></div>
+      <p class="label" style="color:var(--signal)">Sullis Studio</p>
+      <h2 class="h-display" id="contact-title">Request a<br><span class="mute">Studio demo.</span></h2>
+      <p class="modal__lede">Studio runs accelerator and pitch-evaluation operations end to end. Every account is scoped to the organisation using it, so access starts with a conversation, not a checkout.</p>
+      <details class="modal__more" open>
+        <summary>What you get</summary>
+        <ul>
+          <li><b>Application funnels that run themselves</b>Public apply pages, staged pipelines, automatic founder follow-up.</li>
+          <li><b>Evidence-grounded evaluation</b>Every score carries its sources, snippets and confidence.</li>
+          <li><b>Your team, scoped properly</b>Invite operators per studio or per event.</li>
+          <li><b>Portfolio analytics across cohorts</b>From first application to follow-on.</li>
+        </ul>
+      </details>
+      <details class="modal__more">
+        <summary>Prefer email?</summary>
+        <p><a href="mailto:support@sullis.ai">support@sullis.ai</a></p>
+      </details>
+      <p class="modal__venture">Looking for market and opportunity research instead? <a href="https://sullis.ai/auth/signin?platform=venture&amp;redirect=%2Fhome" data-venture-link data-close-contact>Use Sullis Venture</a></p>
+    </aside>
+    <form class="modal__form" data-demo-form novalidate>
+      <h3 class="h-display">Tell us about your studio.</h3>
+      <div class="field-row">
+        <label class="field"><span>Full name *</span><input name="name" type="text" autocomplete="name" required></label>
+        <label class="field"><span>Business email *</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span>Company or studio name *</span><input name="company" type="text" placeholder="Northwind Ventures" autocomplete="organization" required></label>
+        <label class="field"><span>Website</span><input name="website" type="text" placeholder="northwind.vc" autocomplete="url"></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span>Job title</span><input name="title" type="text" placeholder="Head of Platform" autocomplete="organization-title"></label>
+        <label class="field field--select"><span>Number of team members</span>
+          <select name="team"><option value="">Please select</option><option>1–5 people</option><option>6–20 people</option><option>21–50 people</option><option>51–200 people</option><option>200+ people</option></select>
+        </label>
+      </div>
+      <label class="field"><span>Description of the studio's needs *</span><textarea name="needs" rows="4" minlength="10" maxlength="4000" required></textarea><em class="field__count" data-count>0 / 4,000</em></label>
+      <p class="field__err" data-form-err hidden>Please fill in the required fields (description needs at least 10 characters).</p>
+      <div class="modal__submit">
+        <button class="pill pill--studio" type="submit"><span class="pill__circle"><svg><use href="#i-arrow"/></svg></span><span class="pill__text"><span class="pill__label">Request demo</span><span class="pill__sub">We reply within 1 business day</span></span></button>
+        <p class="label">Demo calls are booked after we read your request.</p>
+      </div>
+      <div class="modal__done" data-form-done hidden>
+        <p class="label" style="color:var(--agent)">Request ready</p>
+        <h3 class="h-display">Thanks. We’ll be in touch.</h3>
+        <p>We’ll reply to your business email with times for a demo call.</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ STORY MODAL ============ -->
+<div class="modal modal--video" id="story" role="dialog" aria-modal="true" aria-label="The Sullis story" hidden>
+  <div class="modal__card modal__card--video">
+    <button class="modal__x" type="button" data-close-story aria-label="Close">×</button>
+    <div class="video-ph"><span class="placeholder-note">Story film · 2 min · placeholder</span></div>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ============ S01 HERO (mono ink + halftone brain) ============ -->
+<section class="hero hero--mono" id="hero" data-theme="dark" data-nav-theme="dark" data-sulci-opacity=".12">
+  <div class="hero__shade" aria-hidden="true"><i></i><i></i></div>
+  <div class="hero__vignette" aria-hidden="true"></div>
+
+  <div class="hero__stage" data-hero>
+    <div class="hero__left" data-soft>
+      <div class="hero__offer reveal" style="--d:.15s">
+        <p class="hero__from">Sullis Venture</p>
+        <p class="hero__price"><span class="h-display">Free</span><em class="h-display">/to start</em></p>
+        <div class="hero__ctas">
+          <a class="pill" href="https://sullis.ai/auth/signin?platform=venture&amp;redirect=%2Fhome" data-venture-link><span class="pill__circle"><svg><use href="#i-arrow"/></svg></span><span class="pill__text"><span class="pill__label">Start with your idea</span><span class="pill__sub">No account needed</span></span></a>
+          <button class="pill pill--outline" type="button" data-open-contact><span class="pill__circle"><svg><use href="#i-arrow"/></svg></span><span class="pill__text"><span class="pill__label">Book a Studio walkthrough</span><span class="pill__sub">Sullis Studio</span></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="hero__right" data-soft>
+      <h1 class="h-display hero__title">
+        <span class="split-line"><span style="--d:.2s">Turn ideas into</span></span>
+        <span class="split-line"><span style="--d:.28s">evidence <span class="mute">before</span></span></span>
+        <span class="split-line"><span class="mute" style="--d:.36s">you build.</span></span>
+      </h1>
+      <p class="hero__sub reveal" style="--d:.5s">Sullis reads the signals, weighs the evidence and tells you what to do next, for one founder or a whole studio.</p>
+    </div>
+  </div>
+
+  <div class="hero__foot reveal" style="--d:.85s">
+    <a class="story-btn" href="/story/">
+      <span class="story-btn__thumb" aria-hidden="true">
+        <svg class="story-btn__ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/></svg>
+        <svg class="story-btn__play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z"/></svg>
+      </span>
+      <span class="story-btn__text"><strong>Watch the story</strong><em>2 min · why we built Sullis</em></span>
+    </a>
+    <span class="hero__scroll" aria-hidden="true">Scroll<i></i></span>
+  </div>
+</section>
+
+<!-- ============ S02 TRUST ============ -->
+<section class="trust" aria-label="Trust" data-nav-theme="dark">
+  <div class="trust__row">
+    <span class="trust__item"><span class="dot"></span>Trust</span>
+    <span class="trust__item"><span class="dot"></span>Built on the Sullis Playbook</span>
+    <span class="trust__item"><span class="dot"></span>A named person decides every gate</span>
+    <span class="trust__item"><span class="dot"></span>Your venture data stays yours</span>
+    <span class="trust__rule"></span>
+    <span class="placeholder-note">[Partner logos once approved]</span>
+  </div>
+</section>
+
+<!-- ============ S03 THE TRAP — confidence vs evidence ============ -->
+<section class="section section--ink" id="trap" data-nav-theme="dark">
+  <div class="wrap stack-32">
+    <div class="head">
+      <p class="eyebrow reveal"><span class="dot"></span>The trap <span class="num">01</span></p>
+      <h2 class="h-display h2" data-split style="max-width:1000px"><span>Everyone says your idea is great.</span> <span class="mute">That’s the problem.</span></h2>
+      <p class="lede reveal"><span>Friends want to be kind. Chatbots are built to agree. Confidence climbs while the evidence stays flat, until the first customer who has to pay.</span></p>
+    </div>
+
+    <figure class="trap-chart reveal" data-trap>
+      <svg viewBox="0 0 1200 520" role="img" aria-labelledby="trap-title trap-desc">
+        <title id="trap-title">The trap: confidence rises while evidence stays flat</title>
+        <desc id="trap-desc">Illustrative chart. Without evidence, confidence climbs with praise until a reality check drops it. Evidence stays at zero the whole time; the gap between the two is the trap.</desc>
+        <defs>
+          <pattern id="trapDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.1" fill="#f94d00"/></pattern>
+          <linearGradient id="trapFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+          <mask id="trapMask" maskContentUnits="userSpaceOnUse"><rect x="80" y="100" width="790" height="370" fill="url(#trapFade)"/></mask>
+        </defs>
+        <g class="tc-axes">
+          <line x1="80" y1="470" x2="1160" y2="470"/>
+          <text x="80" y="500">Time and money spent</text>
+          <text x="1160" y="500" text-anchor="end">Illustrative, no data</text>
+        </g>
+        <path class="tc-area" d="M80 455 L250 370 L420 290 L590 215 L760 150 L860 112 L860 458 L80 458 Z" fill="url(#trapDots)" mask="url(#trapMask)"/>
+        <text class="tc-trap" x="470" y="405" text-anchor="middle">The trap</text>
+        <text class="tc-trap-sub" x="470" y="428" text-anchor="middle">belief nobody has tested</text>
+                <path class="tc-evidence" d="M80 458 L860 458 L930 448 L1160 440" pathLength="1"/>
+        <path class="tc-conf" d="M80 455 L250 370 L420 290 L590 215 L760 150 L860 112 L930 405 L1160 412" pathLength="1"/>
+        <g class="tc-note tc-note--conf">
+          <text x="150" y="102" class="tc-note__t">Confidence</text>
+          <text x="150" y="128">Climbs with every compliment.</text>
+          <text x="150" y="148">Friends, chatbots and likes all</text>
+          <text x="150" y="168">push it up. None of them pay.</text>
+        </g>
+        <g class="tc-note tc-note--ev">
+          <text x="952" y="228" class="tc-note__t">Evidence: still zero</text>
+          <text x="952" y="254">Nobody has paid, signed or</text>
+          <text x="952" y="274">committed yet. Praise isn’t proof,</text>
+          <text x="952" y="294">so this line stays flat.</text>
+        </g>
+        <g class="tc-arrows">
+          <path class="tc-arrow tc-arrow--conf" d="M122 422 C 92 386, 78 318, 88 252 C 96 200, 114 160, 138 136" pathLength="1"/>
+          <path class="tc-arrow-head tc-arrow-head--conf" d="M114.4 140.6 Q 125.7 135.8, 138.0 136.0 Q 139.7 144.7, 136.5 152.9"/>
+          <path class="tc-arrow tc-arrow--ev" d="M700 448 C 706 398, 742 330, 812 298 C 852 280, 900 270, 940 266" pathLength="1"/>
+          <path class="tc-arrow-head tc-arrow-head--ev" d="M918.9 254.6 Q 930.6 258.1, 940.0 266.0 Q 935.9 273.8, 928.1 278.2"/>
+        </g>
+        <g class="tc-end"><text class="tc-end-conf" x="1160" y="404" text-anchor="end">Confidence, after the crash</text><circle cx="1160" cy="440" r="3"/><text class="tc-end-ev" x="1160" y="461" text-anchor="end">First real evidence</text></g>
+        <line class="tc-reality" x1="900" y1="60" x2="900" y2="470"/>
+        <g class="tc-pts">
+          <g class="tc-pt" style="--i:0"><circle cx="250" cy="370" r="6"/><text x="236" y="350" text-anchor="middle">“Love it!” (friend)</text></g>
+          <g class="tc-pt" style="--i:1"><circle cx="420" cy="290" r="6"/><text x="406" y="270" text-anchor="middle">“Great idea!” (chatbot)</text></g>
+          <g class="tc-pt" style="--i:2"><circle cx="590" cy="215" r="6"/><text x="576" y="195" text-anchor="middle">“Quit your job”</text></g>
+          <g class="tc-pt" style="--i:3"><circle cx="760" cy="150" r="6"/><text x="740" y="130" text-anchor="middle">200 likes on launch</text></g>
+        </g>
+        <g class="tc-reality-label"><text x="918" y="72">Reality check:</text><text x="918" y="96" class="tc-strong">nobody will pay</text></g>
+      </svg>
+      <button type="button" class="trap-replay" data-trap-replay aria-label="Replay the chart animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 2.6v2.9h2.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ S03b TWO HEMISPHERES — maze ============ -->
+<section class="section section--ink maze-sec" id="maze" data-nav-theme="dark">
+  <div class="wrap maze3" data-maze data-state="with">
+    <div class="maze3__left">
+      <div class="head">
+        <p class="eyebrow reveal"><span class="dot"></span>One intelligence <span class="num">02</span></p>
+        <h2 class="h-display h2" data-split>Two hemispheres. <span class="mute">One way through.</span></h2>
+        <p class="lede reveal">Venture thinks like the left brain: one idea, step by step. Studio thinks like the right: a whole pipeline at once. Evidence at every gate is what gets both out of the maze.</p>
+        <div class="seg maze-seg reveal" role="group" aria-label="Compare" data-maze-seg data-state="with">
+          <span class="seg__thumb"></span>
+          <button type="button" data-val="without" aria-pressed="false">Without Sullis</button>
+          <button type="button" data-val="with" aria-pressed="true">With Sullis</button>
+        </div>
+      </div>
+      <div class="maze__side maze__side--v" data-side="venture">
+        <p class="label">Sullis Venture · left hemisphere</p>
+        <h3 class="h-display">One idea, all the way through.</h3>
+        <p class="maze__metric"><b data-metric="venture">6</b><em data-metric-unit="venture">weeks</em></p>
+        <p class="maze__clock" data-clock="venture" aria-hidden="true">Week 1</p>
+        <p class="maze__note" data-note="venture">Gate by gate: discovery, validation, economics, plan. Out the other side, build-ready.</p>
+      </div>
+    </div>
+    <figure class="maze__stage" data-maze-stage aria-describedby="maze-sr"></figure>
+    <div class="maze3__right">
+      <div class="maze__side maze__side--s" data-side="studio">
+        <p class="label">Sullis Studio · right hemisphere</p>
+        <h3 class="h-display">A whole pipeline. Test more, stop earlier.</h3>
+        <p class="maze__metric"><b data-metric="studio">7</b><em data-metric-unit="studio">weeks</em></p>
+        <p class="maze__clock" data-clock="studio" aria-hidden="true">Venture A · Week 1</p>
+        <p class="maze__note" data-note="studio">Three ventures. Two stopped at a gate early; the one with evidence goes to the portfolio.</p>
+      </div>
+      <p class="placeholder-note maze__foot">Illustrative · a fictional venture and a three-venture studio pipeline</p>
+    </div>
+    <p class="sr-only" id="maze-sr" data-maze-sr></p>
+  </div>
+</section>
+
+<!-- ============ 03 THE EVIDENCE RULER — pinned scroll story (js/route.js, copy in js/data/route.js) ============ -->
+<section class="route" id="route" data-route aria-labelledby="route-title" data-nav-theme="dark">
+  <div class="route__pin" data-route-pin>
+    <canvas class="route__canvas" data-route-canvas aria-hidden="true"></canvas>
+    <div class="route__gate" data-route-gate aria-hidden="true"></div>
+    <div class="route__wrap">
+      <p class="eyebrow route__eyebrow" data-route-eyebrow></p>
+      <div class="route__text" data-route-text aria-hidden="true"></div>
+      <p class="placeholder-note route__note" data-route-note></p>
+    </div>
+    <p class="route__close h-display" data-route-close aria-hidden="true"></p>
+  </div>
+  <div class="route__static" data-route-static aria-hidden="true"></div>
+  <p class="sr-only" data-route-sr></p>
+</section>
+
+<!-- ============ S07 DOORS ============ -->
+<section class="section section--light" id="products" data-nav-theme="light">
+  <div class="wrap stack-32">
+    <div class="head">
+      <p class="eyebrow reveal"><span class="dot"></span>One intelligence, two products <span class="num">04</span></p>
+      <h2 class="h-display h2" data-split style="max-width:1000px">One startup, <span class="mute">or a whole portfolio?</span></h2>
+      <p class="lede reveal">Same thinking at two scales. Pick your path.</p>
+    </div>
+    <div class="doors">
+      <article class="door door--venture reveal" data-door data-tilt>
+        <a class="door__link" href="/venture/" aria-label="Sullis Venture: open the Venture page"></a>
+        <div class="door__visual">
+          <sullis-pattern class="door__dots" preset="liquid" color="snow" opacity=".42" interactive pointer-target=".door" aria-hidden="true"></sullis-pattern>
+          <figure class="door__photo"><img src="assets/img/p4-founder-at-work.webp" alt="A founder working late at a desk with a laptop and notebook" loading="lazy" width="1280" height="960"><figcaption class="placeholder-note">Photo P4 · founder at work · AI placeholder</figcaption></figure>
+          <div class="door__inset">
+            <p class="label" style="color:var(--ember)">Venture record</p>
+            <p><span>Assumption map</span><em>00 Thesis</em></p>
+            <p><span>Interview script</span><em>01 Discovery</em></p>
+            <p><span>Test plan · rule set</span><em>01 Discovery</em></p>
+          </div>
+        </div>
+        <div class="door__copy">
+          <p class="label" style="color:var(--ember)">For a founder with an idea</p>
+          <h3 class="h-display">Sullis Venture</h3>
+          <p>One brain thinking for your startup. It tells you what to do next and builds the evidence you can show investors.</p>
+        </div>
+        <div class="door__ctas">
+          <a class="pill" href="https://sullis.ai/auth/signin?platform=venture&amp;redirect=%2Fhome" data-venture-link><span class="pill__circle"><svg><use href="#i-arrow"/></svg></span><span class="pill__text"><span class="pill__label">Start with your idea</span></span></a>
+          <a class="link-arrow" href="/venture/#moments">See how a venture runs <svg><use href="#i-arrow-long"/></svg></a>
+        </div>
+      </article>
+      <article class="door door--studio reveal" style="--d:.12s" data-door data-tilt>
+        <a class="door__link" href="/studio/" aria-label="Sullis Studio: open the Studio page"></a>
+        <div class="door__visual">
+          <sullis-pattern class="door__dots" preset="liquid" color="snow" opacity=".42" interactive pointer-target=".door" aria-hidden="true"></sullis-pattern>
+          <figure class="door__photo"><img src="assets/img/p5-studio-review.webp" alt="A studio team reviewing ventures on a large screen" loading="lazy" width="1280" height="960"><figcaption class="placeholder-note">Photo P5 · studio team review · AI placeholder</figcaption></figure>
+          <div class="door__inset">
+            <p class="label" style="color:var(--violet)">Portfolio board</p>
+            <p><span>DeskFlow</span><em>Discovery · Go</em></p>
+            <p><span>LabLoop</span><em>Prototype · Iterate</em></p>
+            <p><span>Gridwise</span><em>Thesis · Pause</em></p>
+          </div>
+        </div>
+        <div class="door__copy">
+          <p class="label" style="color:var(--violet)">For studios, accelerators and innovation teams</p>
+          <h3 class="h-display">Sullis Studio</h3>
+          <p>A network of brains, one per venture, all using the same method. See every venture’s real evidence and decide which to back, pivot or stop.</p>
+        </div>
+        <div class="door__ctas">
+          <a class="pill pill--studio" href="https://sullis.ai/auth/signin?platform=studio&amp;redirect=%2Fstudio"><span class="pill__circle"><svg><use href="#i-arrow"/></svg></span><span class="pill__text"><span class="pill__label">Book a walkthrough</span></span></a>
+          <a class="link-arrow" href="/studio/#method">Read the method <svg><use href="#i-arrow-long"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S08 PROOF — testimonials ============ -->
+<section class="section--light proof-h" id="proof" data-hscroll data-nav-theme="light">
+  <div class="proof-h__pin">
+    <div class="wrap proof-h__head">
+    <div class="head">
+      <p class="eyebrow reveal"><span class="dot"></span>Proof <span class="num">05</span></p>
+      <h2 class="h-display h2" data-split style="max-width:1100px">Used where the clock is running. <span class="mute">By the teams building, and the judges deciding.</span></h2>
+      <p class="lede reveal" style="max-width:640px">Teams and judges used Sullis at FIRSTBLOCK-ATHON, the Blockathon and a hackathon in Stockholm. The highlighted lines are their own words; open any card for the full quote.</p>
+    </div>
+      <p class="proof-h__count" aria-hidden="true"><b data-hcount>01</b> / 05</p>
+    </div>
+    <div class="proof-h__viewport">
+      <div class="proof-h__track" data-htrack>
+      <figure class="quote quote--studio" style="--d:0.00s">
+        <p class="quote__ctx"><span class="dot dot--violet"></span><span>Sullis Studio</span><span class="quote__sep">·</span><span>Judging · Blockathon</span></p>
+        <h3 class="quote__head h-display">Criteria, scores and results in one place.</h3>
+        <blockquote class="quote__pull"><p>“It gave the team flexibility on choosing criteria, collected and collated all judge results, and helped structure the result.”</p></blockquote>
+        <div class="quote__full"><button type="button" class="quote__toggle" aria-expanded="false" aria-controls="qf-1">Read the full quote</button><div class="quote__more" id="qf-1" role="region" aria-label="Full quote" inert><div><p>“Sullis was an easy-to-use platform when judging the Blockathon challenges. It looked great and was intuitive to use. It gave the team flexibility on choosing criteria, collected and collated all judge results, and helped structure the result. Not sure how else we would have done it. Thanks!”</p></div></div></div>
+        <figcaption class="quote__who"><span class="quote__avatar" aria-hidden="true">MR</span><span><strong>Melanie Rideout</strong><em>AI Strategist, Swedish Red Cross</em></span></figcaption>
+      </figure>
+      <figure class="quote quote--venture" style="--d:0.08s">
+        <p class="quote__ctx"><span class="dot"></span><span>Sullis Venture</span><span class="quote__sep">·</span><span>Building · FIRSTBLOCK-ATHON</span></p>
+        <h3 class="quote__head h-display">The hours went to the problem, not the setup.</h3>
+        <blockquote class="quote__pull"><p>“Most hackathon teams lose the first few hours to setup. We spent ours building.”</p></blockquote>
+        <div class="quote__full"><button type="button" class="quote__toggle" aria-expanded="false" aria-controls="qf-2">Read the full quote</button><div class="quote__more" id="qf-2" role="region" aria-label="Full quote" inert><div><p>“Most hackathon teams lose the first few hours to setup. We spent ours building. Sullis is like having an AI helper on the team: you describe the idea, and it builds the entire working prototype end to end. That changed how we used our time at FIRSTBLOCK-ATHON. Instead of writing boilerplate, we were testing, iterating and sharpening the actual solution. When the clock is your toughest competitor, every hour spent on the real problem counts. That’s exactly where you want to be when you’re trying to win, and with the help of Sullis, we did.”</p></div></div></div>
+        <figcaption class="quote__who"><span class="quote__avatar" aria-hidden="true">AK</span><span><strong>Ashita Kolla</strong><em>AI Engineer, Nagarro Sweden AB</em></span></figcaption>
+      </figure>
+      <figure class="quote quote--venture" style="--d:0.16s">
+        <p class="quote__ctx"><span class="dot"></span><span>Sullis Venture</span><span class="quote__sep">·</span><span>Building · FIRSTBLOCK-ATHON</span></p>
+        <h3 class="quote__head h-display">Validated the idea while building the prototype.</h3>
+        <blockquote class="quote__pull"><p>“The platform helped us validate our idea, evaluate its potential, and understand the competitive landscape while developing our prototype.”</p></blockquote>
+        <div class="quote__full"><button type="button" class="quote__toggle" aria-expanded="false" aria-controls="qf-3">Read the full quote</button><div class="quote__more" id="qf-3" role="region" aria-label="Full quote" inert><div><p>“Using Sullis with our team during FIRSTBLOCK-ATHON was a great experience. The platform helped us validate our idea, evaluate its potential, and understand the competitive landscape while developing our prototype. It made the entire process faster and helped us make better decisions along the way. A really valuable tool for turning ideas into real projects.”</p></div></div></div>
+        <figcaption class="quote__who"><span class="quote__avatar" aria-hidden="true">YA</span><span><strong>Yamfu Arhin</strong><em>Founder, Performance Hub</em></span></figcaption>
+      </figure>
+      <figure class="quote quote--studio" style="--d:0.24s">
+        <p class="quote__ctx"><span class="dot dot--violet"></span><span>Sullis Studio</span><span class="quote__sep">·</span><span>Judging · Hackathon, Stockholm</span></p>
+        <h3 class="quote__head h-display">Confident decisions without a technical background.</h3>
+        <blockquote class="quote__pull"><p>“Even without a technical background, I felt knowledgeable and in charge of the process.”</p></blockquote>
+        <div class="quote__full"><button type="button" class="quote__toggle" aria-expanded="false" aria-controls="qf-4">Read the full quote</button><div class="quote__more" id="qf-4" role="region" aria-label="Full quote" inert><div><p>“As a judge at a hackathon in Stockholm, I found Sullis simple, effective and intuitive. It gave me all the information I needed to evaluate each team’s response to a problem statement and navigate the judging process with confidence. Even without a technical background, I felt knowledgeable and in charge of the process. A great example of how AI can make innovation more accessible and decision-making smarter.”</p></div></div></div>
+        <figcaption class="quote__who"><span class="quote__avatar" aria-hidden="true">JL</span><span><strong>Jesper Löfgren</strong><em>Chief Representative Sweden, Dubai Chambers</em></span></figcaption>
+      </figure>
+        <aside class="quote quote--cta">
+          <p class="quote__ctx"><span class="dot"></span><span>Design partners</span></p>
+          <h3 class="quote__head h-display">Your team could be the next quote.</h3>
+          <p class="quote__cta-text">Running an accelerator, a hackathon or a venture team? Get early access and a say in what ships.</p>
+          <a class="pill" href="#" data-open-contact><span class="pill__circle"><svg><use href="#i-arrow"/></svg></span><span class="pill__text"><span class="pill__label">Become a design partner</span></span></a>
+        </aside>
+      </div>
+    </div>
+    <div class="wrap proof-h__rail" aria-hidden="true"><span class="proof-h__bar"><i data-hbar></i></span></div>
+  </div>
+</section>
+
+<!-- ============ S09 RULES ============ -->
+<section class="section section--ink" id="rules" data-nav-theme="dark">
+  <div class="blob blob--snow" style="width:900px;height:600px;left:20.8%;top:100px" aria-hidden="true"></div>
+  <div class="wrap stack-32">
+    <div class="head-row">
+      <div class="head">
+        <p class="eyebrow reveal"><span class="dot"></span>Rules you can check <span class="num">06</span></p>
+        <h2 class="h-display h2" data-split style="max-width:900px">Agents do the work. <span class="mute">Evidence stays real. People decide.</span></h2>
+      </div>
+      <span class="spacer"></span>
+      <a class="pill pill--ghost reveal" href="#"><span class="pill__circle"><svg><use href="#i-arrow"/></svg></span><span class="pill__text"><span class="pill__label">Read the method in public</span></span></a>
+    </div>
+    <div class="cards-3">
+      <article class="rule glass reveal">
+        <div class="rule__viz viz--people">
+          <canvas class="rule__canvas" data-halftone="people" aria-hidden="true"></canvas>
+          <span class="v-l" style="left:3.2%;top:179px">Agents work</span>
+          <span class="v-l" style="left:65.3%;top:13px;color:rgba(255,95,31,.95)">Gate · a named person</span>
+          <span class="v-l" style="right:3%;top:179px">You decide</span>
+        </div>
+        <div class="rule__copy"><h3>People decide</h3><p>Every gate is a human decision: GO, ITERATE, PIVOT, PAUSE or STOP. Agents act only inside an agreed scope; bigger moves wait for you.</p></div>
+      </article>
+      <article class="rule glass reveal" style="--d:.1s">
+        <div class="rule__viz viz--data">
+          <canvas class="rule__canvas" data-halftone="data" aria-hidden="true"></canvas>
+          <span class="v-l" style="left:3.2%;top:179px">Private memory</span>
+          <span class="v-l" style="right:3%;top:13px;color:rgba(161,147,255,.95)">Shared lesson</span>
+          <span class="v-l" style="right:3%;top:179px">Withdraw any time</span>
+        </div>
+        <div class="rule__copy"><h3>Your data stays yours</h3><p>Venture memory is private by default. Shared learning happens only with permission, and you can withdraw it any time.</p></div>
+      </article>
+      <article class="rule glass reveal" style="--d:.2s">
+        <div class="rule__viz viz--sec">
+          <canvas class="rule__canvas" data-halftone="security" aria-hidden="true"></canvas>
+          <span class="v-l" style="left:3.2%;top:179px">Audit log</span>
+          <span class="v-l" style="right:3%;top:179px">[Hosting] · [SSO]</span>
+        </div>
+        <div class="rule__copy"><h3>Security</h3><p>[Hosting region] · [SSO for Studio] · [Audit log]. We list only what is confirmed, never a badge we don’t hold.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S10 PRICING — Venture plan + Studio call (content: js/data/pricing.js) ============ -->
+<section class="section section--light" id="pricing" data-nav-theme="light">
+  <div class="bg-layer dotgrid-light" aria-hidden="true"></div>
+  <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+    <div class="head">
+      <p class="eyebrow reveal"><span class="dot"></span>Pricing <span class="num">07</span></p>
+      <h2 class="h-display h2" data-split style="max-width:1000px">One price for founders. <span class="mute">A call for studios.</span></h2>
+      <p class="lede reveal">Start free, or see the plan most founders choose. Running a portfolio? We’ll set Studio up with you.</p>
+    </div>
+    <div class="pr-home" data-pricing-home></div>
+  </div>
+</section>
+
+<!-- ============ S12 CLOSE ============ -->
+<section class="close" id="close" data-nav-theme="dark">
+  <div class="close__photo" data-parallax-bg><img src="assets/img/p7-horizon.webp" alt="" loading="lazy" width="1536" height="864"></div>
+  <div class="close__grade" aria-hidden="true"></div>
+  <div class="method__grid" aria-hidden="true"></div>
+  <div class="close__copy">
+    <div class="hero__badge glass glass--pill reveal"><span class="dot"></span>Where dreams meet their horizon</div>
+    <h2 class="h-display h1" data-split>Find out if your idea<br><span class="mute" style="color:rgba(252,250,253,.6)">is worth building.</span></h2>
+    <p class="hero__sub reveal" style="color:rgba(252,250,253,.75)">Before you spend months on it. For one founder or fifty startups.</p>
+    <div class="hero__ctas reveal">
+      <a class="pill" href="https://sullis.ai/auth/signin?platform=venture&amp;redirect=%2Fhome" data-venture-link><span class="pill__circle"><svg><use href="#i-arrow"/></svg></span><span class="pill__text"><span class="pill__label">Start with your idea</span><span class="pill__sub">Sullis Venture</span></span></a>
+      <a class="pill pill--outline" href="#pricing" data-open-contact><span class="pill__circle"><svg><use href="#i-arrow"/></svg></span><span class="pill__text"><span class="pill__label">Book a Studio walkthrough</span><span class="pill__sub">Sullis Studio</span></span></a>
+    </div>
+  </div>
+  <p class="placeholder-note close__note" style="color:var(--snow-50)">Photo P7 · full-bleed horizon · AI placeholder</p>
+</section>
+
+</main>
+
+<!-- ============ S13 FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__row">
+    <div class="footer__brand">
+      <p class="h-display">Sullis is <span class="mute">your business’s brain.</span></p>
+      <form class="newsletter" onsubmit="event.preventDefault(); this.classList.add('is-done'); this.querySelector('button').textContent='Subscribed';">
+        <label class="sr-only" for="nl">Email</label>
+        <input id="nl" type="email" placeholder="Method updates, monthly" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <nav class="footer__cols" aria-label="Footer">
+      <div><p>Product</p><a href="#products">Sullis Venture</a><a href="#products">Sullis Studio</a><a href="/#pricing">Pricing</a><a href="#">Log in</a></div>
+      <div><p>Method</p><a href="#route">The full method</a><a href="#route">Sample report</a><a href="/story/">The story</a></div>
+      <div><p>Company</p><a href="https://sullis.ai/about">About</a><a href="#">For investors</a><a href="#">Careers</a><a href="#">Contact</a></div>
+      <div><p>Trust</p><a href="#rules">Data and privacy</a><a href="#rules">Security</a><a href="#">Changelog</a><a href="#">Terms</a></div>
+    </nav>
+  </div>
+</footer>
+<div class="ember-bar"><!-- TODO(confirm): add the legal company name after "Sullis" --><span>© 2026 Sullis</span><span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Cookies</a></span></div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/data/pricing.js?v=12"></script>
+<script src="js/pricing.js?v=12"></script>
+<script src="js/pattern.js?v=14"></script>
+<script src="js/main.js?v=27"></script>
+<script src="js/data/brain-maze-geo.js?v=1"></script>
+<script src="js/data/maze-stories.js?v=1"></script>
+<script src="js/maze-home.js?v=6"></script>
+<script src="js/data/route.js?v=4"></script>
+<script src="js/route.js?v=45"></script>
+<script src="js/products-intro.js?v=7"></script>
+<script src="js/card-tilt.js?v=2"></script>
+<script src="js/snap.js?v=7"></script>
+<script src="js/halftone/engine.js?v=12"></script>
+<script src="js/halftone/scenes.js?v=12"></script>
+<script>SullisHalftone.mount(document.getElementById('rules'));</script>
+</body>
+</html>

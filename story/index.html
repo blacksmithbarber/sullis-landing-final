@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f1d">
+  <title>The story · Sullis</title>
+  <meta name="description" content="The thinking behind your next move. Sullis connects market signals, customer evidence and business decisions, for one venture or a whole portfolio.">
+  <link rel="icon" href="/story/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/story/styles.css"><link rel="stylesheet" href="/story/enhancements.css"><script type="module" src="/story/app.js"></script>
+<link rel="stylesheet" href="/story/components/foundation.css"><script type="module" src="/story/components/navigation.js"></script></head>
+<body>
+  <a class="access-skip" href="#products">Skip to products</a>
+  <header class="header"><a class="brand" href="/" aria-label="Sullis home"><img src="/story/assets/sullis-logo.svg" alt="Sullis" width="126" height="54"></a><nav id="foundation-navigation" aria-label="Main navigation"><a href="/venture/">Venture</a><a href="/studio/">Studio</a><a href="/#route">The method</a><a href="/#pricing">Pricing</a><a href="/#rules">Company</a></nav><a class="header-cta" href="#products">Find your next move <span>↗</span></a><button class="foundation-menu-button" type="button" aria-expanded="false" aria-controls="foundation-navigation">Menu</button></header>
+  <main id="main">
+    <section class="ambient-hero" id="hero" aria-labelledby="hero-title">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="ambient-hero-copy">
+        <p class="eyebrow">THE BUSINESS BRAIN</p>
+        <h1 id="hero-title">Give your next move<br>a stronger foundation.</h1>
+        <p class="ambient-hero-description">Sullis connects market signals, customer evidence and business decisions — for one venture or a whole portfolio.</p>
+        <div class="ambient-hero-actions"><a class="button button-ember" href="/venture/">Explore Venture <span>↗</span></a><a class="button button-violet" href="/studio/">Explore Studio <span>↗</span></a></div>
+        <p class="ambient-hero-audience">One idea? Venture. Many ventures? Studio.</p>
+      </div>
+      <a class="ambient-hero-scroll" href="#story"><span class="mouse" aria-hidden="true"></span>SCROLL TO FOLLOW THE IDEA <span aria-hidden="true">↓</span></a>
+    </section>
+    <section class="story-track" id="story" aria-label="From idea to evidence">
+      <div class="story-viewport">
+        <canvas id="story-canvas" aria-hidden="true"></canvas>
+        <div class="story-heading"><p class="eyebrow" id="story-kicker">GOOD INTENTIONS. UNTESTED ASSUMPTIONS.</p><h2 id="story-title">Everyone says your idea is great.</h2><p class="story-deck" id="story-deck">But is it worth building?</p></div>
+        <div class="praise-quotes" id="praise-quotes"><p class="quote quote-a">“I’d definitely use that.”<small>A FRIEND</small></p><p class="quote quote-b">“You should build it!”<small>YOUR INNER CIRCLE</small></p><p class="quote quote-c">“This could be huge.”<small>GOOD INTENTIONS</small></p></div>
+        <div id="scene-labels" class="scene-labels" aria-hidden="true"></div>
+        <div class="story-context" id="story-context"><p>Evidence-driven venture building.<br>For one idea or a whole pipeline.</p></div>
+        <div class="story-bottom"><span class="story-index"><b id="scene-count">01</b><span>/</span>09</span><div class="story-rail" aria-hidden="true"><span id="story-progress"></span></div><a href="#products">Skip the story <span>↓</span></a></div>
+        <div class="scroll-invitation" id="scroll-invitation"><span class="mouse"></span>SCROLL TO FOLLOW THE IDEA</div>
+      </div>
+    </section>
+    <div class="mobile-story" id="mobile-story"></div>
+    <section class="products section-wrap" id="products" aria-labelledby="products-title">
+      <div class="section-intro"><p class="eyebrow">ONE INTELLIGENCE. YOUR NEXT MOVE.</p><h2 id="products-title">Two ways forward. <br>Choose yours.</h2><p>Go deep on one venture. Or see the whole pipeline.</p></div>
+      <div class="product-split">
+        <article class="product-panel venture-panel"><div class="product-top"><span class="eyebrow">01 / FOR FOUNDERS</span><span class="product-orbit orbit-venture" aria-hidden="true"></span></div><h3>Sullis Venture</h3><p class="product-tagline">From idea to evidence.</p><p>Ask the hard questions. Understand the customer. Connect discovery, economics and strategy to a plan you can build on.</p><a class="button button-ember" href="/venture/">Explore Venture <span>↗</span></a><span class="product-footnote">ONE IDEA. ALL THE WAY THROUGH.</span></article>
+        <article class="product-panel studio-panel"><div class="product-top"><span class="eyebrow">02 / FOR VENTURE TEAMS</span><span class="product-orbit orbit-studio" aria-hidden="true"></span></div><h3>Sullis Studio</h3><p class="product-tagline">From pipeline to portfolio.</p><p>See what every venture knows. Evaluate opportunities, support your teams and decide where your resources go.</p><a class="button button-violet" href="/studio/">Explore Studio <span>↗</span></a><span class="product-footnote">TEST MORE. STOP EARLIER. BACK WHAT WORKS.</span></article>
+      </div>
+    </section>
+    <section class="evidence-section section-wrap" id="evidence">
+      <div class="evidence-copy"><p class="eyebrow">CONFIDENCE SHOULD HAVE A REASON</p><h2>Show the thinking.<br>Keep the evidence.</h2><p>A useful recommendation connects what you know, what remains uncertain and what to do next.</p><div class="evidence-tabs" role="tablist" aria-label="Explore an illustrative evidence trail"><button role="tab" id="tab-source" aria-controls="evidence-detail" aria-selected="true" data-evidence="source"><span>01</span> The source <b>↗</b></button><button role="tab" id="tab-meaning" aria-controls="evidence-detail" aria-selected="false" data-evidence="meaning" tabindex="-1"><span>02</span> The interpretation <b>↗</b></button><button role="tab" id="tab-action" aria-controls="evidence-detail" aria-selected="false" data-evidence="action" tabindex="-1"><span>03</span> The next move <b>↗</b></button></div></div>
+      <div class="evidence-detail" id="evidence-detail" role="tabpanel" aria-labelledby="tab-source" tabindex="0"></div>
+    </section>
+    <section class="method-section section-wrap" id="method"><p class="eyebrow">THE PERCEPTION–ACTION LOOP</p><div class="method-heading"><h2>Sense. Decide. Build.<br>Then learn.</h2><p>From the first question to the next commitment,<br>the loop keeps your evidence and actions connected.</p></div><div class="method-steps"><article><span>01 / SENSE</span><h3>Read the signals.</h3><p>Understand customers, alternatives and the market around your idea.</p></article><article><span>02 / DECIDE</span><h3>Weigh the evidence.</h3><p>See what supports the idea, what challenges it and what is still unknown.</p></article><article><span>03 / BUILD</span><h3>Make your next move.</h3><p>Turn the decision into a test, a brief or a plan. Learn from the result.</p></article></div></section>
+    <section class="closing section-wrap"><p class="eyebrow">WHERE DREAMS MEET THEIR HORIZON.</p><h2>Give your next move<br>a stronger foundation.</h2><div class="closing-actions"><a class="button button-ember" href="/venture/">For my venture <span>↗</span></a><a class="button button-outline" href="/studio/">For our portfolio <span>↗</span></a></div></section>
+  </main>
+  <footer class="foundation-footer"><div class="f-footer-grid"><nav aria-label="PRODUCTS"><h2>PRODUCTS</h2><a href="/venture/">Sullis Venture</a><a href="/studio/">Sullis Studio</a><a href="/#pricing">Pricing</a></nav><nav aria-label="METHOD"><h2>METHOD</h2><a href="/#route">The method</a><a href="/story/">The story</a></nav><nav aria-label="COMPANY"><h2>COMPANY</h2><a href="/#rules">Company</a><a href="https://sullis.ai/contact-sales">Contact</a></nav><nav aria-label="LEGAL"><h2>LEGAL</h2><a href="https://sullis.ai/privacy">Privacy</a><a href="https://sullis.ai/terms">Terms</a></nav><div class="f-footer-brand"><p>Sullis is your business's brain.</p><a href="/" aria-label="Sullis home"><img src="/story/assets/sullis-logo.svg" alt="Sullis" width="126" height="54"></a></div></div><div class="f-footer-bottom">© 2026 Sullis.</div></footer>
+  <noscript><style>.story-track{height:100svh}.mobile-story{display:block}.scroll-invitation{display:none}</style></noscript>
+</body>
+</html>

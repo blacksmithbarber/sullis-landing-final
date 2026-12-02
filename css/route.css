@@ -1,0 +1,98 @@
+/* Home #route — "The evidence ruler" (pinned scroll story; stills on small screens / reduced motion) */
+.route { position: relative; height: 634vh; background: var(--ink); color: var(--snow); }
+.route__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; }
+.route__pin { background: radial-gradient(circle, rgba(252,250,253,.075) 1.2px, transparent 1.7px) 14px 14px / 28px 28px; } /* quiet grid only */
+.route__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.route__wrap { position: absolute; inset: 0; z-index: 2; width: min(1200px, 100% - 48px); margin: 0 auto; pointer-events: none; }
+.route__eyebrow { position: absolute; top: 112px; left: 0; }
+.route__eyebrow .dot { background: var(--snow); }
+
+/* step text: right 45%, vertically centred, cross-fades */
+.route__text { position: absolute; left: 55%; width: 45%; top: 50%; transform: translateY(-50%); display: grid; transition: opacity .2s linear; }
+.route__step { grid-area: 1 / 1; align-self: center; display: flex; flex-direction: column; gap: 18px; opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.route__step.is-on { opacity: 1; transform: none; }
+.route__step .eyebrow .dot { background: var(--snow); }
+.route__h { font-size: clamp(36px, 3.6vw, 54px); line-height: 1.04; letter-spacing: -.035em; }
+.route__h--intro { font-size: clamp(40px, 4vw, 60px); }
+.route__body { font-size: 18px; line-height: 1.5; color: rgba(252,250,253,.66); max-width: 460px; }
+.route__prog { grid-area: 2 / 1; display: flex; gap: 6px; margin-top: 36px; transition: opacity .4s; }
+.route__prog i { height: 3px; width: 22px; border-radius: 2px; background: rgba(252,250,253,.22); transition: width .5s var(--ease), background .4s; }
+.route__prog i.is-on { width: 64px; background: var(--snow); }
+
+/* outcome chips under the gate row (positioned from the canvas layout) */
+.route__gate { position: absolute; left: 0; top: 0; z-index: 3; opacity: 0; pointer-events: none; }
+.route__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.route__chip { padding: 5px 10px; border-radius: 999px; font: 500 11px/1 var(--f-label); letter-spacing: .1em; color: rgba(252,250,253,.62); box-shadow: inset 0 0 0 1px rgba(252,250,253,.2); }
+.route__chip.is-on { background: var(--snow); color: var(--ink); box-shadow: none; }
+
+/* closing statement over the road */
+.route__close { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(980px, 92%); z-index: 3; text-align: center; visibility: hidden;
+  font-size: clamp(40px, 5vw, 76px); line-height: 1.04; letter-spacing: -.035em; color: var(--snow); text-wrap: balance; }
+.route__close-txt { display: block; color: rgba(13,15,29,.55); }   /* on Snow only */
+.route__close-txt--ink { position: absolute; inset: 0; color: rgba(13,15,29,.6); opacity: 0; }
+.route__w { display: inline-block; opacity: 0; }
+.route__w.is-accent { color: var(--ink); font-weight: 600; }
+.route__close-txt--ink .route__w.is-accent { color: var(--ink); }
+.route__note { position: absolute; left: 0; bottom: 32px; }
+
+/* stills: below 768px and with reduced motion */
+.route__static { display: none; }
+.route__frame { position: relative; margin: 56px 0 0; }
+.route__frame canvas { display: block; width: 100%; height: 400px; }
+.route__frame figcaption { margin-top: 20px; }
+.route__frame .route__step { opacity: 1; transform: none; gap: 12px; }
+.route__frame .route__h { font-size: 30px; }
+.route__frame .route__body { font-size: 16px; }
+.route__frame .route__chips { margin-top: 4px; }
+.route__frame--road canvas { height: 440px; }
+.route__close-still { margin-top: 40px; padding: 56px 24px; border-radius: 24px; background: #efeef3; color: rgba(13,15,29,.6); text-align: center; }
+.route__close-still p { font-size: clamp(26px, 4vw, 44px); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.route__close-still .route__w { opacity: 1; }
+.route__close-still .route__w.is-accent { color: var(--ink); font-weight: 600; }
+.route__static > .placeholder-note { margin-top: 28px; }
+
+@media (max-width: 767px) {
+  .route { height: auto; padding: 96px 16px 72px; }
+  .route__pin { display: none; }
+  .route__static { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route { height: auto; padding: 120px max(16px, calc((100% - 1200px) / 2)) 96px; }
+  .route__pin { display: none; }
+  .route__static { display: block; max-width: 760px; }
+}
+.route__eyebrow--still { margin-bottom: 20px; }
+
+/* #products entrance (js/products-intro.js): pinned title first, then the two cards */
+.products--pin { overflow: clip; padding-top: 0; }
+.products--pin > .wrap { position: sticky; top: 0; padding-top: 128px; }
+.products--pin .head { width: fit-content; max-width: 1000px; transform-origin: 0 0; will-change: transform; }
+.products--pin .door { will-change: transform, opacity; }
+.products__spacer { height: 150vh; }
+
+/* Beat B: the current gate (left) and the counter (top) */
+.route__current { position: absolute; left: 0; top: 56%; opacity: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 10px; margin-left: -14px; border-radius: 12px; background: rgba(13,15,29,.82); box-shadow: 0 0 0 1px rgba(252,250,253,.1); }
+.route__current-box { height: 22px; overflow: hidden; }
+.route__current-list { display: flex; flex-direction: column; will-change: transform; }
+.route__current-list span { height: 22px; line-height: 22px; font: 600 16px/22px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--snow); }
+.route__current small { font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: rgba(252,250,253,.6); }
+.route__counter { position: absolute; left: 0; top: 148px; transform: none; margin: 0; opacity: 0;
+  font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--snow); }
+
+/* #products slides under the end of #route (pinned mode), so the closing line can cross-fade into its title */
+.route { z-index: 3; }
+.route__pin { will-change: opacity; }
+.products--pin { margin-top: -100vh; z-index: 1; }
+.products__center { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; opacity: 0; padding: 0 24px; }
+.products__center-in { width: min(980px, 100%); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.products__center-in .h2 { font-size: clamp(44px, 5.6vw, 84px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.products__center-in .lede { margin: 0; }
+/* pinned mode: the Ink lives on the pin, so fading the pin reveals #products' Snow and title underneath */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .route { background: transparent; }
+  .route__pin { background-color: var(--ink); }
+}
+
+/* v8 handover: at the end of #route the whole pin is Snow (also behind the navbar); it is hidden once unpinned */
+.route__pin.is-snow { background: #efeef3; }
+.route__pin.is-snow .route__canvas { background: #efeef3; }
